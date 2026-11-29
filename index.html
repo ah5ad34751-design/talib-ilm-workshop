@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://generativelanguage.googleapis.com; base-uri 'none'; form-action 'none'">
+<title>ورشة طالب العلم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F5;--sf:#fff;--ink:#14202B;--mu:#58666F;--pr:#17625E;--pt:#fff;--ln:#D3DCDE;--ac:#B7862A;--er:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1719;--sf:#172326;--ink:#E7EEEE;--mu:#9DB0B3;--pr:#5CC2B8;--pt:#0B1415;--ln:#2A3C40;--ac:#E0B35A;--er:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1719;--sf:#172326;--ink:#E7EEEE;--mu:#9DB0B3;--pr:#5CC2B8;--pt:#0B1415;--ln:#2A3C40;--ac:#E0B35A;--er:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font:700 2.2rem/1.3 Amiri,"Traditional Arabic",serif;margin:0 0 4px;color:var(--pr)}
+.sub{color:var(--mu);margin:0 0 18px}
+[role=tablist]{display:flex;gap:6px;border-bottom:1px solid var(--ln);margin:18px 0 20px;overflow-x:auto}
+[role=tab]{font:inherit;background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);padding:8px 14px;cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ac);font-weight:600}
+.desc{margin:0 0 14px;color:var(--mu)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+textarea,select,input{width:100%;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:10px 12px}
+textarea{min-height:160px;resize:vertical}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+button.go,button.sec{font:inherit;border-radius:6px;padding:9px 20px;cursor:pointer}
+button.go{background:var(--pr);color:var(--pt);border:0;font-weight:600}
+button.sec{background:none;color:var(--ink);border:1px solid var(--ln)}
+button:disabled{opacity:.5;cursor:default}
+#out{margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:6px 22px 18px;display:none}
+#out h3{font:700 1.35rem/1.5 Amiri,serif;color:var(--pr);margin:20px 0 4px}
+#out p,#out li{margin:6px 0}
+#out ul{padding-inline-start:22px}
+.msg{color:var(--er);margin-top:12px;min-height:1.5em}
+.ok{color:var(--pr)}
+details#set{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:10px 16px;margin-bottom:6px}
+details#set summary{cursor:pointer;font-weight:600}
+details#set ol{margin:10px 0;padding-inline-start:22px}
+details#set a{color:var(--pr)}
+#cbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:18px}
+button.card{font:inherit;min-height:110px;padding:14px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;cursor:pointer}
+button.card.on{border-color:var(--ac);background:var(--bg)}
+.note{font-size:.9rem;color:var(--mu);margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+<h1>ورشة طالب العلم</h1>
+<p class="sub">أدوات لإعداد الدرس ومراجعة الفهم. تعمل بلا شروط، ويمكن تفعيل الذكاء الاصطناعي اختيارياً بمفتاحك المجاني.</p>
+<details id="set">
+<summary>إعدادات الذكاء الاصطناعي (اختيارية)</summary>
+<ol>
+<li>ادخل إلى <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> بحساب Google.</li>
+<li>اضغط «Create API key» وانسخ المفتاح.</li>
+<li>الصقه في الخانة أدناه واضغط «احفظ».</li>
+</ol>
+<label for="key">مفتاح Gemini</label>
+<input id="key" type="password" autocomplete="off" placeholder="AIza…">
+<div class="row">
+<button class="go" id="ksave">احفظ</button>
+<button class="sec" id="ktest">اختبر المفتاح</button>
+<button class="sec" id="kdel">احذف مفتاحي</button>
+</div>
+<label for="model">اسم النموذج (للمتقدمين)</label>
+<input id="model" dir="ltr" placeholder="gemini-flash-latest">
+<div class="msg" id="kmsg" role="status"></div>
+<p class="note">يُحفظ المفتاح في متصفحك وحده ولا يُرسل إلا إلى Google. الخطة المجانية قد تُستعمل بياناتها لتحسين منتجاتهم، فلا تُدخل بحثاً غير منشور ولا معلومات شخصية. وحدود الاستعمال المجاني تتغير.</p>
+</details>
+<div role="tablist" id="tabs"></div>
+<section id="tool">
+<p class="desc" id="desc"></p>
+<label for="txt" id="lab"></label>
+<textarea id="txt"></textarea>
+<div class="opts" id="opts"></div>
+<div class="row">
+<button class="go" id="copyp">انسخ الأمر</button>
+<button class="go" id="ai">ولّد بالذكاء الاصطناعي</button>
+<button class="sec" id="stop" hidden>إيقاف</button>
+</div>
+<div class="msg" id="msg" role="alert"></div>
+<section id="out" aria-live="polite"></section>
+<div class="row" id="nx"></div>
+<div class="row"><button class="sec" id="copyo" hidden>نسخ النتيجة</button><button class="sec" id="dl" hidden>حفظ في ملف</button></div>
+</section>
+<section id="cards" hidden>
+<p class="desc">اكتب كل بطاقة في سطر بالشكل: السؤال | الجواب. اضغط البطاقة لقلبها.</p>
+<textarea id="cin" placeholder="ما معنى الإخلاص؟ | إفراد الله بالقصد في العبادة"></textarea>
+<div class="row"><button class="go" id="cmk">أنشئ البطاقات</button><button class="sec" id="csh">اخلطها</button></div>
+<div class="msg" id="cmsg"></div>
+<div id="cbox"></div>
+</section>
+<p class="note">هذه الأدوات مساعدة وليست مرجعاً للتوثيق. راجع كل آية وحديث ونقل من مصدره قبل الاعتماد عليه، وما يحتاج إلى تحقق ستجده موسوماً في النتيجة.</p>
+</main>
+<script>
+const RULES = "اكتب بالعربية الفصيحة الواضحة. اعتمد على النص المُدخل أولاً. لا تخترع آيات ولا أحاديث ولا أقوال علماء ولا أرقام صفحات. إذا احتاج الموضع إلى دليل لم يرد في النص فاكتب [دليل يحتاج إلى تحقق] دون أن تذكر نصاً من عندك. لا تُصدر فتاوى. استعمل عناوين بصيغة ## وقوائم بسيطة بشرطة.";
+const TOOLS = {
+ lesson: {
+  name: "بناء الدرس", label: "الفائدة أو النص", btn: "ابنِ الدرس",
+  desc: "حوّل فائدة أو نصاً إلى درس متكامل.",
+  ph: "الصق هنا الفائدة أو النص الذي تريد بناء درس عليه…",
+  opts: [["المستوى", ["مبتدئ", "متوسط", "متخصص"]], ["مدة الدرس", ["10 دقائق", "20 دقيقة", "45 دقيقة"]]],
+  sys: "أنت معلم خبير في تصميم الدروس الشرعية. ابنِ درساً من النص المُدخل بالأقسام الآتية بعناوين ##: مدخل، إشكالية الدرس، الشرح، أسئلة تفاعلية (مع إرشاد لكيفية إدارتها)، تطبيقات عملية، خاتمة. اجعل الحجم مناسباً للمستوى والمدة."
+ },
+ qs: {
+  name: "أسئلة الفهم", label: "الدرس أو المفهوم", btn: "ولّد الأسئلة",
+  desc: "أسئلة تكشف الفهم والتطبيق والتمييز، لا الحفظ وحده.",
+  ph: "الصق هنا الدرس أو المفهوم الذي تريد اختبار فهمه…",
+  opts: [["عدد الأسئلة", ["5", "8", "12"]], ["المستوى", ["مبتدئ", "متوسط", "متخصص"]]],
+  sys: "ولّد أسئلة تكشف فهم الطالب، موزعة بين: معنى، تطبيق، تمييز عن المتشابه، استدلال. لا تكتفِ بأسئلة الحفظ. اكتب لكل سؤال: ## رقم ونوع السؤال، ثم نص السؤال، ثم ما يكشفه، ثم مؤشرات الإجابة الجيدة، ثم الخطأ الشائع المتوقع."
+ },
+ board: {
+  name: "لجنة المناقشة", label: "ملخص البحث أو الخطة", btn: "ابدأ المناقشة",
+  desc: "تحاكي لجنة تناقش بحثك وتكشف مواضع الضعف قبل الموعد.",
+  ph: "الصق هنا ملخص البحث أو خطته: المشكلة والأسئلة والمنهج والنتائج…",
+  opts: [["المرحلة", ["ماجستير", "دكتوراه", "بحث تكميلي"]], ["شدة اللجنة", ["معتدلة", "صارمة"]]],
+  sys: "تقمّص لجنة مناقشة من ثلاثة أعضاء. بعناوين ##: أسئلة المنهج، أسئلة المصادر والتوثيق، اعتراضات على النتائج، مواضع الضعف في البناء، سؤال مفاجئ واحد على الأقل. بعد كل سؤال اذكر بإيجاز كيف يدافع الباحث. لا تحكم على صحة المسائل العلمية نفسها، بل على وضوح المنهج وكفاية الأدلة المذكورة."
+ },
+ gaps: {
+  name: "ماذا ينقص؟", label: "الفكرة أو المشروع أو الدرس", btn: "اكشف النواقص",
+  desc: "يبحث عمّا أغفلته من عناصر وأسئلة لم تُجب.",
+  ph: "الصق هنا الفكرة أو الدرس أو خطة البحث…",
+  opts: [["نوع المادة", ["درس", "بحث أو خطة بحث", "مقال", "كتاب أو فصل"]]],
+  sys: "افحص المادة المُدخلة وبيّن ما ينقصها بعناوين ##: عناصر مهمة أغفلتها، أسئلة لم تُجب، افتراضات لم تُبرهن، اعتراضات أو فئات من الجمهور لم تُراعَ، ثم أهم ثلاث إضافات مرتبة بالأولوية. لا تضف معلومات علمية من عندك، بل اذكر ما يحتاج إلى بحث."
+ },
+ analogy: {
+  name: "التشبيهات", label: "المفهوم الصعب", btn: "اقترح تشبيهات",
+  desc: "تشبيهات متعددة لتقريب المفهوم، مع حدود كل تشبيه.",
+  ph: "اكتب هنا المفهوم أو القاعدة التي يصعب على الطلاب فهمها…",
+  opts: [["الجمهور", ["أطفال", "مراهقون", "عامة", "طلبة علم"]]],
+  sys: "اقترح خمسة تشبيهات تعليمية متنوعة لتقريب المفهوم المُدخل لهذا الجمهور. لكل تشبيه عنوان ##، ثم: صورة التشبيه، ووجه الشبه، وحدّه: أين ينفع وأين يضلّل. لا تشبّه الذات الإلهية بشيء، وتجنب ما يوهم معنى فاسداً في العقيدة أو الأحكام؛ وإن كان المفهوم من ذلك فبيّن أن التشبيه فيه غير مناسب ولماذا."
+ },
+ tracks: {
+  name: "درس بمسارات", label: "الفائدة أو النص", btn: "ابنِ المسارات",
+  desc: "درس واحد بمسارات للمبتدئ والمتوسط والمتخصص.",
+  ph: "الصق هنا الفائدة أو النص الذي تريد بناء درس بمسارات عليه…",
+  opts: [["المدة لكل مسار", ["10 دقائق", "20 دقيقة"]]],
+  sys: "ابنِ من النص المُدخل درساً واحداً بثلاثة مسارات بعناوين ##: مسار المبتدئ، مسار المتوسط، مسار المتخصص. احتفظ بالمادة العلمية الأصلية في الثلاثة، وغيّر العمق والأمثلة والأسئلة. وفي آخر كل مسار سؤال واحد يقيس الفهم."
+ }
+};
+const NEXT = { lesson: [["qs", "ولّد أسئلة الفهم من هذا الدرس"], ["gaps", "ماذا ينقص هذا الدرس؟"]], tracks: [["qs", "ولّد أسئلة الفهم"]] };
+
+const $ = id => document.getElementById(id);
+let cur = "lesson", last = "", ctl = null;
+const KEY = "wk_key", MODEL = "wk_model";
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+
+function prompt_() {
+  const t = TOOLS[cur], o = t.opts.map(([n], i) => n + ": " + $("o" + i).value).join("\n");
+  return t.sys + "\n\n" + RULES + "\n\nالمعطيات:\n" + o + "\n\nالنص:\n" + $("txt").value.trim();
+}
+function setTab(k) {
+  cur = k; const isC = k === "cards";
+  document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+  $("tool").hidden = isC; $("cards").hidden = !isC; if (isC) return;
+  const t = TOOLS[k];
+  $("desc").textContent = t.desc; $("lab").textContent = t.label; $("txt").placeholder = t.ph; $("opts").textContent = "";
+  t.opts.forEach(([n, ch], i) => {
+    const d = document.createElement("div"), l = document.createElement("label"), s = document.createElement("select");
+    l.textContent = n; l.htmlFor = "o" + i; s.id = "o" + i;
+    ch.forEach(c => { const o = document.createElement("option"); o.textContent = c; s.append(o); });
+    d.append(l, s); $("opts").append(d);
+  });
+  $("out").style.display = "none"; $("msg").textContent = ""; $("nx").textContent = ""; $("copyo").hidden = $("dl").hidden = true;
+}
+[...Object.entries(TOOLS), ["cards", { name: "بطاقات المراجعة" }]].forEach(([k, t]) => {
+  const b = document.createElement("button"); b.role = "tab"; b.dataset.k = k; b.textContent = t.name; b.onclick = () => setTab(k); $("tabs").append(b);
+});
+
+function inline(p, s) {
+  s.split(/(\*\*[^*]+\*\*)/).forEach(x => {
+    if (/^\*\*[^*]+\*\*$/.test(x)) { const b = document.createElement("strong"); b.textContent = x.slice(2, -2); p.append(b); } else p.append(x);
+  });
+}
+function render(text) {
+  const out = $("out"); out.textContent = ""; let ul = null;
+  text.split("\n").forEach(line => {
+    const s = line.trim(); if (!s) { ul = null; return; } let m;
+    if ((m = s.match(/^#{1,4}\s*(.+)$/))) { ul = null; const h = document.createElement("h3"); inline(h, m[1]); out.append(h); }
+    else if ((m = s.match(/^[-*•]\s+(.+)$/))) { if (!ul) { ul = document.createElement("ul"); out.append(ul); } const li = document.createElement("li"); inline(li, m[1]); ul.append(li); }
+    else { ul = null; const p = document.createElement("p"); inline(p, s); out.append(p); }
+  });
+}
+function after() {
+  $("copyo").hidden = $("dl").hidden = false;
+  const n = $("nx"); n.textContent = "";
+  (NEXT[cur] || []).forEach(([k, l]) => {
+    const b = document.createElement("button"); b.className = "sec"; b.textContent = l;
+    b.onclick = () => { const t = last; setTab(k); $("txt").value = t; $("txt").scrollIntoView({ behavior: "smooth" }); $("txt").focus(); };
+    n.append(b);
+  });
+}
+async function copy(text, ok) { try { await navigator.clipboard.writeText(text); $("msg").className = "msg ok"; $("msg").textContent = ok; } catch { $("msg").className = "msg"; $("msg").textContent = "تعذّر النسخ. حدد النص وانسخه يدوياً."; } }
+function need() { if ($("txt").value.trim().length < 20) { $("msg").className = "msg"; $("msg").textContent = "أدخل نصاً أطول قليلاً ليعمل عليه."; return false; } return true; }
+
+$("copyp").onclick = () => { if (need()) copy(prompt_(), "تم نسخ الأمر. الصقه في أي مساعد ذكاء اصطناعي تستعمله."); };
+$("copyo").onclick = () => copy($("out").innerText, "تم نسخ النتيجة.");
+$("dl").onclick = () => {
+  const a = document.createElement("a"), u = URL.createObjectURL(new Blob([$("out").innerText], { type: "text/plain;charset=utf-8" }));
+  a.href = u; a.download = "workshop-" + cur + ".txt"; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1000);
+};
+
+async function gem(prompt, signal) {
+  const model = store.get(MODEL) || "gemini-flash-latest";
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+    method: "POST", signal, headers: { "Content-Type": "application/json", "x-goog-api-key": store.get(KEY) || "" },
+    body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
+  });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(""); e.status = r.status; throw e; }
+  const c = d.candidates && d.candidates[0], t = c && c.content && c.content.parts ? c.content.parts.map(p => p.text || "").join("") : "";
+  if (!t) { const e = new Error(""); e.status = 0; throw e; }
+  return t;
+}
+function errText(e) {
+  if (e && e.name === "AbortError") return "";
+  const s = e && e.status;
+  if (s === 400 || s === 401 || s === 403) return "المفتاح غير صالح أو غير مسموح له. تأكد من نسخه كاملاً أو أنشئ مفتاحاً جديداً.";
+  if (s === 404) return "اسم النموذج غير صحيح. غيّره من إعدادات المتقدمين.";
+  if (s === 429) return "بلغت حدّ الاستعمال المجاني مؤقتاً. انتظر قليلاً أو عُد لاحقاً.";
+  return "تعذّر الاتصال أو لم يصل جواب. حاول مرة أخرى.";
+}
+$("ai").onclick = async () => {
+  $("msg").className = "msg"; $("msg").textContent = "";
+  if (!store.get(KEY)) { $("set").open = true; $("kmsg").className = "msg"; $("kmsg").textContent = "أضف مفتاحك أولاً لتفعيل الذكاء الاصطناعي، أو استعمل «انسخ الأمر»."; $("set").scrollIntoView({ behavior: "smooth" }); return; }
+  if (!need()) return;
+  ctl = new AbortController(); $("ai").disabled = true; $("stop").hidden = false; $("nx").textContent = ""; $("copyo").hidden = $("dl").hidden = true;
+  $("out").style.display = "block"; $("out").textContent = "جارٍ الإعداد…";
+  try { last = await gem(prompt_(), ctl.signal); render(last); after(); }
+  catch (e) { $("out").style.display = "none"; $("msg").textContent = errText(e); }
+  finally { $("ai").disabled = false; $("stop").hidden = true; }
+};
+$("stop").onclick = () => ctl && ctl.abort();
+
+function ks(t, ok) { $("kmsg").className = ok ? "msg ok" : "msg"; $("kmsg").textContent = t; }
+$("ksave").onclick = () => {
+  const k = $("key").value.trim(); if (k.length < 20) { ks("المفتاح قصير. انسخه كاملاً من Google AI Studio."); return; }
+  const m = $("model").value.trim(); m ? store.set(MODEL, m) : store.del(MODEL);
+  ks(store.set(KEY, k) ? "تم حفظ المفتاح في متصفحك." : "تعذّر الحفظ في هذا المتصفح.", store.get(KEY) === k); $("key").value = "";
+};
+$("kdel").onclick = () => { store.del(KEY); store.del(MODEL); $("key").value = $("model").value = ""; ks("حُذف المفتاح من متصفحك.", true); };
+$("ktest").onclick = async () => {
+  const k = $("key").value.trim(); if (k.length >= 20) store.set(KEY, k);
+  if (!store.get(KEY)) { ks("أدخل المفتاح أولاً."); return; }
+  ks("جارٍ الاختبار…", true);
+  try { await gem("أجب بكلمة واحدة: تم", new AbortController().signal); ks("المفتاح يعمل.", true); } catch (e) { ks(errText(e)); }
+};
+if (store.get(KEY)) ks("يوجد مفتاح محفوظ في هذا المتصفح.", true);
+if (store.get(MODEL)) $("model").value = store.get(MODEL);
+
+function mkCards() {
+  const rows = $("cin").value.split("\n").map(l => l.split("|")).filter(a => a.length >= 2 && a[0].trim() && a.slice(1).join("|").trim());
+  const box = $("cbox"); box.textContent = "";
+  rows.forEach(([q, ...a]) => {
+    const b = document.createElement("button"); b.className = "card"; b.textContent = q.trim(); b.dataset.q = q.trim(); b.dataset.a = a.join("|").trim();
+    b.onclick = () => { const s = b.dataset.s === "1"; b.dataset.s = s ? "0" : "1"; b.textContent = s ? b.dataset.q : b.dataset.a; b.classList.toggle("on", !s); };
+    box.append(b);
+  });
+  $("cmsg").textContent = rows.length ? "" : "اكتب كل بطاقة في سطر بالشكل: السؤال | الجواب";
+}
+$("cmk").onclick = mkCards;
+$("csh").onclick = () => { const b = $("cbox"); [...b.children].sort(() => Math.random() - .5).forEach(c => b.append(c)); };
+setTab("lesson");
+</script>
+</body>
+</html>

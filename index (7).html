@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://generativelanguage.googleapis.com https://cdnjs.cloudflare.com; worker-src blob:; base-uri 'none'; form-action 'none'">
+<title>ورشة طالب العلم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F1F5F5;--sf:#fff;--ink:#14202B;--mu:#58666F;--pr:#17625E;--pt:#fff;--ln:#D3DCDE;--ac:#B7862A;--er:#B3261E;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1719;--sf:#172326;--ink:#E7EEEE;--mu:#9DB0B3;--pr:#5CC2B8;--pt:#0B1415;--ln:#2A3C40;--ac:#E0B35A;--er:#FF8A80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1719;--sf:#172326;--ink:#E7EEEE;--mu:#9DB0B3;--pr:#5CC2B8;--pt:#0B1415;--ln:#2A3C40;--ac:#E0B35A;--er:#FF8A80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.9 "IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 56px}
+h1{font:700 2.2rem/1.3 Amiri,"Traditional Arabic",serif;margin:0 0 4px;color:var(--pr)}
+.sub{color:var(--mu);margin:0 0 18px}
+[role=tablist]{display:flex;gap:6px;border-bottom:1px solid var(--ln);margin:18px 0 20px;overflow-x:auto}
+[role=tab]{font:inherit;background:none;border:0;border-bottom:3px solid transparent;color:var(--mu);padding:8px 14px;cursor:pointer;white-space:nowrap}
+[role=tab][aria-selected=true]{color:var(--ink);border-bottom-color:var(--ac);font-weight:600}
+.desc{margin:0 0 14px;color:var(--mu)}
+label{display:block;font-weight:600;margin:14px 0 6px}
+textarea,select,input{width:100%;font:inherit;color:var(--ink);background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:10px 12px}
+textarea{min-height:160px;resize:vertical}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.row{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;align-items:center}
+button.go,button.sec{font:inherit;border-radius:6px;padding:9px 20px;cursor:pointer}
+button.go{background:var(--pr);color:var(--pt);border:0;font-weight:600}
+button.sec{background:none;color:var(--ink);border:1px solid var(--ln)}
+button:disabled{opacity:.5;cursor:default}
+#out{margin-top:24px;background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:6px 22px 18px;display:none}
+#out h3{font:700 1.35rem/1.5 Amiri,serif;color:var(--pr);margin:20px 0 4px}
+#out p,#out li{margin:6px 0}
+#out ul{padding-inline-start:22px}
+.msg{color:var(--er);margin-top:12px;min-height:1.5em}
+.ok{color:var(--pr)}
+details#set{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:10px 16px;margin-bottom:6px}
+details#set summary{cursor:pointer;font-weight:600}
+details#set ol{margin:10px 0;padding-inline-start:22px}
+details#set a{color:var(--pr)}
+#cbox{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:18px}
+button.card{font:inherit;min-height:110px;padding:14px;background:var(--sf);color:var(--ink);border:1px solid var(--ln);border-radius:8px;cursor:pointer}
+button.card.on{border-color:var(--ac);background:var(--bg)}
+.note{font-size:.9rem;color:var(--mu);margin-top:26px}
+#pick{display:none;margin:14px 0}
+@media(max-width:640px){#pick{display:block}[role=tablist]{display:none}}
+#bk{background:var(--sf);border:1px solid var(--ln);border-radius:6px;padding:4px 16px 14px;margin-top:12px}
+#hl .row{margin-top:8px}
+#cvr{margin-top:14px;background:var(--sf);border:1px solid var(--ac);border-radius:6px;padding:6px 22px 14px}#cvr h3{font:700 1.2rem/1.5 Amiri,serif;color:var(--pr);margin:12px 0 4px}#cvr li{margin:6px 0}
+#out h4{font-size:1.1rem;font-weight:600;color:var(--ink);margin:14px 0 2px}
+#pp{display:none}
+@media print{@page{size:A4;margin:2cm}body{background:#fff}main{display:none!important}#pp{display:block;color:#000;background:#fff;font:400 14pt/1.9 "Traditional Arabic","Noto Naskh Arabic",Amiri,serif}#pp h1{font:700 26pt Amiri,serif;text-align:center;margin:0 0 8pt}#pp h2{font:700 19pt Amiri,serif;margin:0 0 8pt;page-break-before:always;break-after:avoid}#pp h2.f{page-break-before:auto}#pp h4{font:700 14pt Amiri,serif;margin:10pt 0 2pt;break-after:avoid}#pp h3{font:700 15pt Amiri,serif;margin:14pt 0 2pt;break-after:avoid}#pp p,#pp li{margin:4pt 0}}
+</style>
+</head>
+<body>
+<main>
+<h1>ورشة طالب العلم</h1>
+<p class="sub">أدوات لإعداد الدرس ومراجعة الفهم. تعمل بلا شروط، ويمكن تفعيل الذكاء الاصطناعي اختيارياً بمفتاحك المجاني.</p>
+<details id="set">
+<summary>إعدادات الذكاء الاصطناعي (اختيارية)</summary>
+<ol>
+<li>ادخل إلى <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a> بحساب Google.</li>
+<li>اضغط «Create API key» وانسخ المفتاح.</li>
+<li>الصقه في الخانة أدناه واضغط «احفظ».</li>
+</ol>
+<label for="key">مفتاح Gemini</label>
+<input id="key" type="password" autocomplete="off" placeholder="AIza…">
+<div class="row">
+<button class="go" id="ksave">احفظ</button>
+<button class="sec" id="ktest">اختبر المفتاح</button>
+<button class="sec" id="kdel">احذف مفتاحي</button>
+</div>
+<label for="msel">النموذج</label>
+<select id="msel"><option value="">تلقائي: الأقوى المتاح ثم الأخف</option></select>
+<div class="row"><button class="sec" id="mload">حمّل قائمة نماذج مفتاحي</button><button class="sec" id="mtest">اختبر النموذج المختار</button></div>
+<div class="msg" id="kmsg" role="status"></div>
+<p class="note">يُحفظ المفتاح في متصفحك وحده ولا يُرسل إلا إلى Google. الخطة المجانية قد تُستعمل بياناتها لتحسين منتجاتهم، فلا تُدخل بحثاً غير منشور ولا معلومات شخصية. وحدود الاستعمال المجاني تتغير.</p>
+</details>
+<select id="pick" aria-label="اختر الأداة"></select>
+<div role="tablist" id="tabs"></div>
+<section id="tool">
+<p class="desc" id="desc"></p>
+<div class="opts"><div><label for="sbook">اسم الكتاب أو المحاضرة</label><input id="sbook" placeholder="مثال: فتح القريب المجيب"></div><div><label for="spos">الموضع (صفحات أو باب أو فصل: من … إلى …)</label><input id="spos" placeholder="مثال: من باب الإقرار إلى باب العارية"></div></div>
+<label for="txt" id="lab"></label>
+<textarea id="txt"></textarea>
+<div class="row"><button class="sec" id="fbtn">ارفع ملفاً: PDF أو Word أو EPUB أو TXT</button><input type="file" id="file" accept=".pdf,.docx,.epub,.txt,.md" hidden><span class="note" id="cnt"></span></div>
+<section id="bk" hidden>
+<p class="note" id="bkinfo"></p>
+<div class="opts"><div><label for="bka">من المقطع</label><select id="bka"></select></div><div><label for="bkb">إلى المقطع</label><select id="bkb"></select></div></div>
+<div class="row"><input id="bkq" placeholder="ابحث عن كلمة في الكتاب…" style="flex:1;min-width:160px"><button class="sec" id="bkf">ابحث</button><button class="go" id="bku">استعمل المقاطع المحددة</button></div>
+<p class="msg" id="bkm"></p>
+</section>
+<div class="opts" id="opts"></div>
+<div class="row">
+<button class="go" id="copyp">انسخ الأمر</button>
+<button class="go" id="ai">ولّد بالذكاء الاصطناعي</button>
+<button class="sec" id="stop" hidden>إيقاف</button>
+</div>
+<div class="msg" id="msg" role="alert"></div>
+<section id="out" aria-live="polite"></section>
+<p class="note" id="mdl"></p>
+<section id="cvr" hidden></section>
+<div class="row" id="nx"></div>
+<div class="row"><button class="sec" id="copyo" hidden>نسخ النتيجة</button><button class="sec" id="cv" hidden>افحص التغطية</button><button class="sec" id="pk" hidden>أضف إلى ملف الدرس</button><button class="sec" id="dl" hidden>تصدير Word</button><button class="sec" id="pr" hidden>حفظ PDF</button><button class="sec" id="sv" hidden>احفظ في دروسي</button></div>
+</section>
+<section id="cards" hidden>
+<p class="desc">اكتب كل بطاقة في سطر بالشكل: السؤال | الجواب. اضغط البطاقة لقلبها.</p>
+<textarea id="cin" placeholder="ما معنى الإخلاص؟ | إفراد الله بالقصد في العبادة"></textarea>
+<div class="row"><button class="go" id="cmk">أنشئ البطاقات</button><button class="sec" id="csh">اخلطها</button></div>
+<div class="msg" id="cmsg"></div>
+<div id="cbox"></div>
+</section>
+<details id="pack" open style="margin-top:20px"><summary id="pks">ملف الدرس</summary><div id="pkl" class="note"></div>
+<div class="row" id="pkb"><button class="go" id="pkw">تصدير ملف الدرس Word</button><button class="sec" id="pkp">حفظ PDF</button><button class="sec" id="pkc">نسخ الكل</button><button class="sec" id="pkx">مسح الملف</button></div></details>
+<details id="hist" style="margin-top:20px"><summary>دروسي المحفوظة</summary><div id="hl"></div></details>
+<p class="note">هذه الأدوات مساعدة وليست مرجعاً للتوثيق. راجع كل آية وحديث ونقل من مصدره قبل الاعتماد عليه، وما يحتاج إلى تحقق ستجده موسوماً في النتيجة.</p>
+</main>
+<div id="pp" dir="rtl"></div>
+<script>
+const RULES = "اكتب بالعربية الفصيحة الواضحة. التزم بالنص المُدخل: كل ما تنسبه إلى النص أو إلى قائل أو إلى كتاب يجب أن يكون واردًا فيه. لا تأتِ بآية ولا حديث ولا أثر ولا قول عالم ولا قصة ولا رقم من ذاكرتك ولو كنت واثقًا منه؛ وما تضيفه من صياغة أو ترتيب أو أسئلة فهو صياغتك لا نقلك. انقل الآيات والأحاديث والآثار الواردة في النص بلفظها كما وردت مع عزوها المذكور. لا تُهمل شيئًا مهمًّا ورد في النص طلبًا للاختصار؛ وما ضاق عنه الحجم فضعه في قسم «مواد إضافية من النص». وإذا احتاج الموضع إلى دليل لم يرد في النص فاكتب [دليل يحتاج إلى تحقق] دون ذكر نصه. لا تُصدر فتاوى. ولا تضف أرقام آيات أو أحاديث أو صفحات لم ترد في النص. استعمل ## للأقسام و### للمسائل الفرعية داخل القسم، وقوائم بشرطة، ولا تستعمل الجداول.";
+const TOOLS = {
+ lesson: {
+  name: "بناء الدرس", label: "الفائدة أو النص", btn: "ابنِ الدرس",
+  desc: "حوّل فائدة أو نصاً إلى درس متكامل.",
+  ph: "الصق هنا الفائدة أو النص الذي تريد بناء درس عليه…",
+  opts: [["المستوى", ["مبتدئ", "متوسط", "متخصص"]], ["مدة الدرس", ["10 دقائق", "20 دقيقة", "45 دقيقة"]]],
+  sys: "أنت معلم خبير في تصميم الدروس الشرعية. قبل الكتابة اقرأ النص كله واحصر مسائله الرئيسة (كل ما ورد بعنوان مستقل أو ترقيم مستقل) وما فيها من أحكام وقيود وخلاف وأمثلة وأدلة. ابنِ الدرس بعناوين ##: المصدر والموضع (أول قسم؛ انقل فيه بيانات المصدر كما كتبها المُدخل: اسم الكتاب أو المحاضرة والموضع من كذا إلى كذا، وأضف المؤلف أو الشارح إن ورد اسمه في النص، وما لم يُذكر فاكتب [غير مذكور] ولا تخمّن)، توزيع الوقت، مدخل، إشكالية الدرس، المقاطع المعتمدة وتوثيقها، الشرح، ضابط الفهم، أسئلة تفاعلية، تطبيقات عملية، خاتمة، مواد إضافية من النص، التغطية. قواعد كل قسم: (1) المقاطع المعتمدة: إن كان النص قصيراً فانقله كما أُدخل، وإن كان طويلاً فاكتب لكل مسألة سطراً: عنوانها ثم عبارة قصيرة (لا تزيد على 15 كلمة) من النص تدل عليها، ولا تستعمل نقاط الحذف (...) إطلاقاً، ولا تنقل فقرات تعريفية لا تتعلق بالمحتوى، وأبقِ سطر التوثيق كما ورد، وإن لم يوجد فاكتب [التوثيق غير مذكور]. (2) الشرح: كل مسألة رئيسة في النص تُشرح في هذا القسم ولا تُنقل إلى المواد الإضافية، واكتب كل مسألة بعنوان فرعي ###، وأدرج في كل مسألة ما ورد فيها من حكم وقيد وخلاف ومثال ودليل. وكل ما في النص هو كلام صاحبه؛ فلا تنسب شيئاً إلى «المُدخل» إلا إذا وسمه المُدخل نفسه صراحة بأنه إضافة منه. (3) لا تضف رقم آية ولا سورة ولا رقم صفحة ولا اسم قائل ولا خلافاً مذهبياً لم يرد في النص، ولا تضع [دليل يحتاج إلى تحقق] على ما ورد في النص نفسه بل على ما أضفته أنت فقط، ووسم نسبة أي كتاب إلى مؤلفه أو شارحه بـ [تحقق من النسبة]. (4) ضابط الفهم: نبّه إلى سوء الفهم المحتمل وحدود المقصود بعبارة عامة دون حكم شرعي جديد، وكل عبارة استنتجتها أنت ولم تنقلها من النص فاكتب بجانبها [للمراجعة]. (5) أسئلة تفاعلية من ثلاثة مستويات: فهم، وتمييز، وتطبيق، بسؤالين على الأقل في كل مستوى، وكل سؤال في مسألة واحدة لا يجمع مسألتين، مع إرشاد لإدارتها. (6) المواد الإضافية: للفوائد الجانبية فقط، بلفظها وعزوها كما وردت. (7) قسم «التغطية» بقائمة بشرطة لا جدول: سطر لكل مسألة رئيسة بصيغة «المسألة ← موضعها في الدرس». ثم أعد قراءة النص مرة ثانية وراجع القيود والاستثناءات، والأمثلة، والتنبيهات على الأخطاء الشائعة، والأحكام التكليفية، وتفسير الألفاظ، وأدرج في سطر «لم يتسع له الدرس:» كل حكم أو قيد أو مثال أو دليل لم يرد في الدرس. ولا تجزم بأنك غطيت كل شيء؛ فإن لم تجد ما أسقطته فاكتب «لم أجد ما أسقطته، وللتأكد استعمل زر فحص التغطية». وزّع المدة المذكورة بالدقائق على الأقسام في أول الدرس، واجعل الحجم مناسباً للمستوى."
+ },
+ qs: {
+  name: "أسئلة الفهم", label: "الدرس أو المفهوم", btn: "ولّد الأسئلة",
+  desc: "أسئلة تكشف الفهم والتطبيق والتمييز، لا الحفظ وحده.",
+  ph: "الصق هنا الدرس أو المفهوم الذي تريد اختبار فهمه…",
+  opts: [["عدد الأسئلة", ["5", "8", "12"]], ["المستوى", ["مبتدئ", "متوسط", "متخصص"]]],
+  sys: "ولّد أسئلة تكشف فهم الطالب، موزعة بين: معنى، تطبيق، تمييز عن المتشابه، استدلال. لا تكتفِ بأسئلة الحفظ. اكتب لكل سؤال: ## رقم ونوع السؤال، ثم نص السؤال، ثم ما يكشفه، ثم مؤشرات الإجابة الجيدة، ثم الخطأ الشائع المتوقع."
+ },
+ board: {
+  name: "لجنة المناقشة", label: "ملخص البحث أو الخطة", btn: "ابدأ المناقشة",
+  desc: "تحاكي لجنة تناقش بحثك وتكشف مواضع الضعف قبل الموعد.",
+  ph: "الصق هنا ملخص البحث أو خطته: المشكلة والأسئلة والمنهج والنتائج…",
+  opts: [["المرحلة", ["ماجستير", "دكتوراه", "بحث تكميلي"]], ["شدة اللجنة", ["معتدلة", "صارمة"]]],
+  sys: "تقمّص لجنة مناقشة من ثلاثة أعضاء. بعناوين ##: أسئلة المنهج، أسئلة المصادر والتوثيق، اعتراضات على النتائج، مواضع الضعف في البناء، سؤال مفاجئ واحد على الأقل. بعد كل سؤال اذكر بإيجاز كيف يدافع الباحث. لا تحكم على صحة المسائل العلمية نفسها، بل على وضوح المنهج وكفاية الأدلة المذكورة."
+ },
+ gaps: {
+  name: "ماذا ينقص؟", label: "الفكرة أو المشروع أو الدرس", btn: "اكشف النواقص",
+  desc: "يبحث عمّا أغفلته من عناصر وأسئلة لم تُجب.",
+  ph: "الصق هنا الفكرة أو الدرس أو خطة البحث…",
+  opts: [["نوع المادة", ["درس", "بحث أو خطة بحث", "مقال", "كتاب أو فصل"]]],
+  sys: "افحص المادة المُدخلة وبيّن ما ينقصها بعناوين ##: عناصر مهمة أغفلتها، أسئلة لم تُجب، افتراضات لم تُبرهن، اعتراضات أو فئات من الجمهور لم تُراعَ، ثم أهم ثلاث إضافات مرتبة بالأولوية. لا تضف معلومات علمية من عندك، بل اذكر ما يحتاج إلى بحث."
+ },
+ analogy: {
+  name: "التشبيهات", label: "المفهوم الصعب", btn: "اقترح تشبيهات",
+  desc: "تشبيهات متعددة لتقريب المفهوم، مع حدود كل تشبيه.",
+  ph: "اكتب هنا المفهوم أو القاعدة التي يصعب على الطلاب فهمها…",
+  opts: [["الجمهور", ["أطفال", "مراهقون", "عامة", "طلبة علم"]]],
+  sys: "اقترح خمسة تشبيهات تعليمية متنوعة لتقريب المفهوم المُدخل لهذا الجمهور. لكل تشبيه عنوان ##، ثم: صورة التشبيه، ووجه الشبه، وحدّه: أين ينفع وأين يضلّل. لا تشبّه الذات الإلهية بشيء، وتجنب ما يوهم معنى فاسداً في العقيدة أو الأحكام؛ وإن كان المفهوم من ذلك فبيّن أن التشبيه فيه غير مناسب ولماذا."
+ },
+ tracks: {
+  name: "درس بمسارات", label: "الفائدة أو النص", btn: "ابنِ المسارات",
+  desc: "درس واحد بمسارات للمبتدئ والمتوسط والمتخصص.",
+  ph: "الصق هنا الفائدة أو النص الذي تريد بناء درس بمسارات عليه…",
+  opts: [["المدة لكل مسار", ["10 دقائق", "20 دقيقة"]]],
+  sys: "ابنِ من النص المُدخل درساً واحداً بثلاثة مسارات بعناوين ##: مسار المبتدئ، مسار المتوسط، مسار المتخصص. احتفظ بالمادة العلمية الأصلية في الثلاثة، وغيّر العمق والأمثلة والأسئلة. وفي آخر كل مسار سؤال واحد يقيس الفهم."
+ }
+};
+const NEXT = { lesson: [["qs", "ولّد أسئلة الفهم من هذا الدرس"], ["gaps", "ماذا ينقص هذا الدرس؟"]], tracks: [["qs", "ولّد أسئلة الفهم"]] };
+
+Object.assign(TOOLS, {
+ lessons: {
+  name: "العبر والفوائد", label: "نص المحاضرة أو الدرس", btn: "استخرج",
+  desc: "عبر وفوائد ودروس مستفادة، كل واحدة مرتبطة بموضعها في النص.",
+  ph: "الصق هنا نص المحاضرة أو الدرس أو تفريغه…",
+  opts: [["النوع", ["عبر ودروس مستفادة", "فوائد علمية", "فوائد تربوية وسلوكية", "مواعظ وتذكيرات"]], ["العدد", ["5", "8", "12"]]],
+  sys: "استخرج من النص المُدخل العدد المطلوب من النوع المطلوب. اكتب كل عنصر بعنوان ## قصير، ثم جملة أو جملتين توضحه، ثم سطراً يبدأ بـ «موضعه في النص:» وفيه عبارة قصيرة من النص تدل عليه. لا تذكر إلا ما يدل عليه النص صراحة أو ضمناً ظاهراً، وما كان استنباطاً بعيداً فاكتب بجانبه [استنباط للمراجعة]. رتّبها من الأهم إلى الأقل، ولا تكرر معنى واحداً بلفظين."
+ },
+ sermon: {
+  name: "موعظة قصيرة", label: "الدرس أو المحاضرة أو الفكرة", btn: "ابنِ الموعظة",
+  desc: "كلمة وعظية قصيرة مؤثرة مبنية على نص درسك.",
+  ph: "الصق هنا الدرس أو الفكرة التي تريد بناء موعظة عليها…",
+  opts: [["الجمهور", ["عامة", "شباب", "أطفال", "طلبة علم", "أسرة"]], ["المدة", ["3 دقائق", "5 دقائق", "10 دقائق"]], ["الأسلوب", ["هادئ تأملي", "حماسي مؤثر"]]],
+  sys: "اكتب كلمة وعظية قصيرة مبنية على النص المُدخل بعناوين ##: افتتاحية، الرسالة الأولى، الرسالة الثانية، الرسالة الثالثة، خاتمة وتذكير عملي. اجعلها مؤثرة بلغة بسيطة تناسب الجمهور والمدة والأسلوب، وضع بعد كل رسالة سؤالاً أو وقفة تأمل. لا تذكر آية ولا حديثاً ولا قصة من عندك؛ وحيث يحسن دليل أو قصة غير واردة في النص فاكتب [يُضاف دليل أو قصة بعد التحقق]. وتجنّب التخويف المفرط والجزم في المسائل الخلافية."
+ },
+ intro: {
+  name: "مداخل وخواتيم", label: "موضوع الدرس أو نصه", btn: "اقترح",
+  desc: "مداخل مشوقة وخواتيم مؤثرة تصلح لبداية الدرس ونهايته.",
+  ph: "اكتب موضوع الدرس أو الصق نصه…",
+  opts: [["الجمهور", ["عامة", "شباب", "أطفال", "طلبة علم"]]],
+  sys: "اقترح للدرس خمسة مداخل مشوقة مختلفة الأسلوب (سؤال، موقف واقعي، مشكلة، مفارقة، تأمل في النص) بعناوين ##، ثم ثلاث خواتيم مختلفة (خلاصة، تحدٍّ عملي، سؤال يبقى مع الطلاب). اجعل كل مدخل في جملتين إلى أربع وصِلْه بالموضوع. لا تخترع قصصاً منسوبة لأشخاص أو لعلماء."
+ },
+ flash: {
+  name: "بطاقات من الدرس", label: "نص الدرس", btn: "ولّد البطاقات",
+  desc: "بطاقات سؤال وجواب جاهزة تنتقل بزر إلى بطاقات المراجعة.",
+  ph: "الصق هنا الدرس الذي تريد مراجعته…",
+  opts: [["العدد", ["8", "12", "20"]]],
+  sys: "حوّل النص إلى بطاقات مراجعة. اكتب كل بطاقة في سطر واحد بالصيغة: السؤال | الجواب، دون ترقيم ولا عناوين ولا أي كلام آخر. نوّع الأسئلة بين تعريف وتمييز وتطبيق، واجعل الأجوبة قصيرة ومأخوذة من النص."
+ },
+ post: {
+  name: "رسائل للنشر", label: "الدرس أو الفائدة", btn: "حوّلها",
+  desc: "ثلاث صيغ قصيرة للنشر على المنصة التي تختارها.",
+  ph: "الصق هنا الفائدة أو مقطعاً من الدرس…",
+  opts: [["المنصة", ["واتساب", "X (تويتر)", "إنستغرام (نص)"]], ["الأسلوب", ["رسمي هادئ", "قريب من الناس"]]],
+  sys: "حوّل النص إلى ثلاث صيغ مختلفة لرسالة قصيرة للنشر تناسب المنصة، بعناوين ##، كل صيغة بطول مناسب. التزم بمعنى النص ولا تضف دليلاً أو أرقاماً من عندك، ولا تنسب الكلام إلى قائل غير مذكور فيه. اختم كل صيغة بسطر فيه سؤال تفاعلي أو دعوة للمتابعة."
+ }
+});
+Object.assign(NEXT, {
+ lesson: [["qs", "ولّد أسئلة الفهم من هذا الدرس"], ["lessons", "استخرج العبر والفوائد"], ["sermon", "حوّله إلى موعظة قصيرة"], ["gaps", "ماذا ينقص هذا الدرس؟"]],
+ lessons: [["sermon", "ابنِ موعظة من هذه العبر"], ["post", "حوّلها إلى رسائل للنشر"]],
+ sermon: [["post", "رسائل للنشر من الموعظة"]],
+ flash: [["cards", "أرسلها إلى بطاقات المراجعة"]]
+});
+Object.assign(TOOLS, { evid: { name: "مستخرج الأدلة", label: "النص", btn: "استخرج الآن", local: true,
+  desc: "يستخرج الآيات والأقوال المنقولة من النص نفسه دون ذكاء اصطناعي ودون مفتاح، فلا يُهمل شيئاً ولا يأتي بشيء من عنده.",
+  ph: "الصق هنا النص أو ارفع الكتاب ثم اختر الجزء المطلوب…", opts: [] } });
+const ORDER = ["lesson", "evid", "lessons", "sermon", "intro", "tracks", "qs", "flash", "analogy", "gaps", "board", "post"];
+const $ = id => document.getElementById(id);
+let cur = "lesson", last = "", ctl = null;
+const KEY = "wk_key", MODEL = "wk_model";
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); return true; } catch { return false; } }, del(k) { try { localStorage.removeItem(k); } catch {} } };
+
+function prompt_() {
+  const t = TOOLS[cur], o = t.opts.map(([n], i) => n + ": " + $("o" + i).value).join("\n");
+  const sv = srcv(), sr = [sv.book && "اسم الكتاب أو المحاضرة: " + sv.book, sv.pos && "الموضع: " + sv.pos].filter(Boolean).join("\n") || "لم تُذكر";
+  return t.sys + "\n\n" + RULES + "\n\nبيانات المصدر (كتبها المُدخل، فانقلها كما هي ولا تضف إليها):\n" + sr + "\n\nالمعطيات:\n" + o + "\n\nالنص:\n" + $("txt").value.trim();
+}
+function setTab(k) {
+  cur = k; $("pick").value = k; const isC = k === "cards";
+  document.querySelectorAll("[role=tab]").forEach(b => b.setAttribute("aria-selected", b.dataset.k === k));
+  $("tool").hidden = isC; $("cards").hidden = !isC; if (isC) return;
+  const t = TOOLS[k];
+  $("copyp").hidden = !!t.local; $("ai").textContent = t.local ? t.btn : "ولّد بالذكاء الاصطناعي";
+  $("desc").textContent = t.desc; $("lab").textContent = t.label; $("txt").placeholder = t.ph; $("opts").textContent = "";
+  t.opts.forEach(([n, ch], i) => {
+    const d = document.createElement("div"), l = document.createElement("label"), s = document.createElement("select");
+    l.textContent = n; l.htmlFor = "o" + i; s.id = "o" + i;
+    ch.forEach(c => { const o = document.createElement("option"); o.textContent = c; s.append(o); });
+    d.append(l, s); $("opts").append(d);
+  });
+  $("out").style.display = "none"; $("msg").textContent = ""; $("nx").textContent = ""; resH(true); $("mdl").textContent = "";
+}
+[...ORDER.filter(k => TOOLS[k]).map(k => [k, TOOLS[k]]), ["cards", { name: "بطاقات المراجعة" }]].forEach(([k, t]) => {
+  const b = document.createElement("button"); b.role = "tab"; b.dataset.k = k; b.textContent = t.name; b.onclick = () => setTab(k); $("tabs").append(b); const op = document.createElement("option"); op.value = k; op.textContent = t.name; $("pick").append(op);
+});
+
+$("pick").onchange = () => setTab($("pick").value);
+function inline(p, s) {
+  s.split(/(\*\*[^*]+\*\*)/).forEach(x => {
+    if (/^\*\*[^*]+\*\*$/.test(x)) { const b = document.createElement("strong"); b.textContent = x.slice(2, -2); p.append(b); } else p.append(x);
+  });
+}
+function render(text, el) {
+  const out = el || $("out"); out.textContent = ""; let ul = null;
+  normMd(text).split("\n").forEach(line => {
+    const s = line.trim(); if (!s) { ul = null; return; } let m;
+    if ((m = s.match(/^(#{1,4})\s*(.+)$/))) { ul = null; const h = document.createElement(m[1].length >= 3 ? "h4" : "h3"); inline(h, m[2]); out.append(h); }
+    else if ((m = s.match(/^[-*•]\s+(.+)$/))) { if (!ul) { ul = document.createElement("ul"); out.append(ul); } const li = document.createElement("li"); if (line.match(/^\s*/)[0].length >= 2) li.style.marginInlineStart = "1.4em"; inline(li, m[1]); ul.append(li); }
+    else { ul = null; const p = document.createElement("p"); inline(p, s); out.append(p); }
+  });
+}
+function resH(h) { ["copyo", "dl", "sv", "pr", "pk", "cv"].forEach(i => $(i).hidden = h); if (h) $("cvr").hidden = true; }
+function after() {
+  resH(false);
+  const n = $("nx"); n.textContent = "";
+  (NEXT[cur] || []).forEach(([k, l]) => {
+    const b = document.createElement("button"); b.className = "sec"; b.textContent = l;
+    b.onclick = () => { const t = last; setTab(k); if (k === "cards") { $("cin").value = t; mkCards(); $("cbox").scrollIntoView({ behavior: "smooth" }); } else { $("txt").value = t; $("txt").scrollIntoView({ behavior: "smooth" }); $("txt").focus(); } };
+    n.append(b);
+  });
+}
+async function copy(text, ok) { try { await navigator.clipboard.writeText(text); $("msg").className = "msg ok"; $("msg").textContent = ok; } catch { $("msg").className = "msg"; $("msg").textContent = "تعذّر النسخ. حدد النص وانسخه يدوياً."; } }
+function need() { if ($("txt").value.trim().length < 20) { $("msg").className = "msg"; $("msg").textContent = "أدخل نصاً أطول قليلاً ليعمل عليه."; return false; } return true; }
+
+$("copyp").onclick = () => { if (need()) copy(prompt_(), "تم نسخ الأمر. الصقه في أي مساعد ذكاء اصطناعي تستعمله."); };
+$("copyo").onclick = () => copy($("out").innerText, "تم نسخ النتيجة.");
+
+const ML = "wk_models";
+const MODELS = ["gemini-3.6-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-flash-lite-latest"];
+let okModel = null;
+function keyErr(e) { const s = e && e.status; return s === 401 || ((s === 400 || s === 403) && /api[ _]?key/i.test((e && e.message) || "")); }
+async function one(model, prompt, signal) {
+  let r;
+  try {
+    r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(model) + ":generateContent", {
+      method: "POST", signal, headers: { "Content-Type": "application/json", "x-goog-api-key": store.get(KEY) || "" },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { maxOutputTokens: 16384, temperature: 0.3 } })
+    });
+  } catch (x) {
+    if (x && x.name === "AbortError") throw x;
+    const e = new Error(String((x && x.message) || x)); e.status = -1; throw e;
+  }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error((d.error && d.error.message) || ""); e.status = r.status; throw e; }
+  const c = d.candidates && d.candidates[0], t = c && c.content && c.content.parts ? c.content.parts.map(p => p.text || "").join("") : "";
+  if (!t) { const e = new Error("لم يصل نص في الجواب" + (c && c.finishReason ? " (" + c.finishReason + ")" : "")); e.status = 0; throw e; }
+  return t;
+}
+async function gem(prompt, signal) {
+  const custom = store.get(MODEL), base = custom ? [custom, ...MODELS.filter(m => m !== custom)] : MODELS;
+  const list = okModel && base.includes(okModel) ? [okModel, ...base.filter(m => m !== okModel)] : base;
+  let lastErr;
+  for (const model of list) {
+    try { const text = await one(model, prompt, signal); okModel = model; return { text, model }; }
+    catch (e) {
+      if (e && e.name === "AbortError") throw e;
+      lastErr = e; const s = e && e.status;
+      if (s === -1 || keyErr(e)) throw e;
+      if (!(s === 400 || s === 403 || s === 404 || s === 429 || s === 500 || s === 503 || s === 0)) throw e;
+    }
+  }
+  throw lastErr;
+}
+function errText(e) {
+  if (e && e.name === "AbortError") return "";
+  const s = e && e.status, det = e && e.message ? " [" + String(e.message).slice(0, 160) + "]" : "";
+  if (keyErr(e)) return "المفتاح غير صالح أو غير مسموح له. تأكد من نسخه كاملاً أو أنشئ مفتاحاً جديداً." + det;
+  if (s === 400 || s === 403) return "رفضت Google الطلب مع كل النماذج المتاحة." + det;
+  if (s === 404) return "لم يُعثر على أي نموذج مناسب. غيّر اسم النموذج من إعدادات المتقدمين." + det;
+  if (s === 429) return "بلغت حدّ الاستعمال المجاني في كل النماذج مؤقتاً. انتظر قليلاً أو عُد لاحقاً.";
+  if (s === 500 || s === 503) return "خدمة Google مشغولة الآن في كل النماذج. أعد المحاولة بعد قليل." + det;
+  if (s === -1) return "تعذّر الوصول إلى Google. تحقق من الإنترنت، وأوقف أي VPN أو حاجب إعلانات ثم أعد المحاولة." + det;
+  return "لم يصل جواب مفهوم." + det + (s ? " (رمز " + s + ")" : "");
+}
+$("ai").onclick = async () => {
+  $("msg").className = "msg"; $("msg").textContent = "";
+  if (TOOLS[cur].local) { if (!need()) return; last = extract($("txt").value); $("out").style.display = "block"; render(last); $("mdl").textContent = "استُخرج من النص نفسه دون ذكاء اصطناعي."; after(); return; }
+  if (!store.get(KEY)) { $("set").open = true; $("kmsg").className = "msg"; $("kmsg").textContent = "أضف مفتاحك أولاً لتفعيل الذكاء الاصطناعي، أو استعمل «انسخ الأمر»."; $("set").scrollIntoView({ behavior: "smooth" }); return; }
+  if (!need()) return;
+  ctl = new AbortController(); $("ai").disabled = true; $("stop").hidden = false; $("nx").textContent = ""; $("mdl").textContent = ""; resH(true);
+  $("out").style.display = "block"; $("out").textContent = "جارٍ الإعداد…";
+  try { const r = await gem(prompt_(), ctl.signal); last = r.text; render(last); $("mdl").textContent = "النموذج المستعمل: " + r.model; after(); }
+  catch (e) { $("out").style.display = "none"; $("msg").textContent = errText(e); }
+  finally { $("ai").disabled = false; $("stop").hidden = true; }
+};
+$("stop").onclick = () => ctl && ctl.abort();
+
+function ks(t, ok) { $("kmsg").className = ok ? "msg ok" : "msg"; $("kmsg").textContent = t; }
+$("ksave").onclick = () => {
+  const k = $("key").value.trim();
+  if (k.length < 20) { ks(store.get(KEY) ? "المفتاح المحفوظ موجود. الصق مفتاحاً جديداً فقط إن أردت تغييره." : "المفتاح قصير. انسخه كاملاً من Google AI Studio."); return; }
+  store.set(KEY, k); const ok = store.get(KEY) === k; ks(ok ? "تم حفظ المفتاح في متصفحك." : "تعذّر الحفظ في هذا المتصفح.", ok); $("key").value = "";
+};
+$("kdel").onclick = () => { store.del(KEY); store.del(MODEL); $("key").value = ""; $("msel").value = ""; ks("حُذف المفتاح من متصفحك.", true); };
+$("ktest").onclick = async () => {
+  const k = $("key").value.trim(); if (k.length >= 20) store.set(KEY, k);
+  if (!store.get(KEY)) { ks("أدخل المفتاح أولاً."); return; }
+  ks("جارٍ الاختبار…", true);
+  try { await gem("أجب بكلمة واحدة: تم", new AbortController().signal); ks("المفتاح يعمل.", true); } catch (e) { ks(errText(e)); }
+};
+if (store.get(KEY)) ks("يوجد مفتاح محفوظ في هذا المتصفح.", true);
+try { fillModels(JSON.parse(store.get(ML) || "[]"), store.get(MODEL)); } catch { fillModels([], store.get(MODEL)); }
+
+function mkCards() {
+  const rows = $("cin").value.split("\n").map(l => l.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, "").split("|")).filter(a => a.length >= 2 && a[0].trim() && a.slice(1).join("|").trim());
+  const box = $("cbox"); box.textContent = "";
+  rows.forEach(([q, ...a]) => {
+    const b = document.createElement("button"); b.className = "card"; b.textContent = q.trim(); b.dataset.q = q.trim(); b.dataset.a = a.join("|").trim();
+    b.onclick = () => { const s = b.dataset.s === "1"; b.dataset.s = s ? "0" : "1"; b.textContent = s ? b.dataset.q : b.dataset.a; b.classList.toggle("on", !s); };
+    box.append(b);
+  });
+  $("cmsg").textContent = rows.length ? "" : "اكتب كل بطاقة في سطر بالشكل: السؤال | الجواب";
+}
+$("cmk").onclick = mkCards;
+$("csh").onclick = () => { const b = $("cbox"); [...b.children].sort(() => Math.random() - .5).forEach(c => b.append(c)); };
+/*FILES*/
+const ent = s => s.replace(/&#x([0-9a-f]+);/gi, (m, h) => String.fromCodePoint(parseInt(h, 16))).replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/&nbsp;/g, " ").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+const htmlText = h => ent(h.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<\/(p|div|h[1-6]|li|tr|section)>|<br\s*\/?>/gi, "\n").replace(/<[^>]+>/g, ""));
+const docxText = x => ent(x.replace(/<w:tab\/>/g, "\t").replace(/<w:br[^>]*\/>/g, "\n").replace(/<\/w:p>/g, "\n").replace(/<[^>]+>/g, ""));
+async function zipEntries(buf) {
+  const v = new DataView(buf), u = new Uint8Array(buf); let e = -1;
+  for (let i = u.length - 22; i >= Math.max(0, u.length - 70000); i--) if (v.getUint32(i, true) === 0x06054b50) { e = i; break; }
+  if (e < 0) throw new Error("fmt");
+  const n = v.getUint16(e + 10, true); let p = v.getUint32(e + 16, true); const map = {}, dec = new TextDecoder();
+  for (let k = 0; k < n; k++) {
+    if (v.getUint32(p, true) !== 0x02014b50) break;
+    const nl = v.getUint16(p + 28, true), el = v.getUint16(p + 30, true), cl = v.getUint16(p + 32, true);
+    map[dec.decode(u.subarray(p + 46, p + 46 + nl))] = { meth: v.getUint16(p + 10, true), csz: v.getUint32(p + 20, true), off: v.getUint32(p + 42, true) };
+    p += 46 + nl + el + cl;
+  }
+  return { map, u, v };
+}
+async function zipRead(z, name) {
+  const m = z.map[name]; if (!m) return null;
+  const s = m.off + 30 + z.v.getUint16(m.off + 26, true) + z.v.getUint16(m.off + 28, true), data = z.u.subarray(s, s + m.csz);
+  if (m.meth === 0) return new TextDecoder().decode(data);
+  const ds = new DecompressionStream("deflate-raw"), w = ds.writable.getWriter(); w.write(data); w.close();
+  return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer());
+}
+async function epubText(z) {
+  const cont = await zipRead(z, "META-INF/container.xml"), op = cont && (cont.match(/full-path="([^"]+)"/) || [])[1]; let files = [];
+  if (op) {
+    const opf = await zipRead(z, op) || "", dir = op.includes("/") ? op.slice(0, op.lastIndexOf("/") + 1) : "", man = {};
+    (opf.match(/<item\b[^>]*>/g) || []).forEach(i => { const id = (i.match(/\bid="([^"]+)"/) || [])[1], hr = (i.match(/\bhref="([^"]+)"/) || [])[1]; if (id && hr) man[id] = hr; });
+    files = (opf.match(/<itemref\b[^>]*>/g) || []).map(r => man[(r.match(/idref="([^"]+)"/) || [])[1]]).filter(Boolean).map(h => dir + decodeURIComponent(h));
+  }
+  if (!files.length) files = Object.keys(z.map).filter(n => /\.x?html?$/i.test(n)).sort();
+  const out = []; for (const f of files) { const h = await zipRead(z, f); if (h) out.push(htmlText(h)); } return out.join("\n\n");
+}
+let pdfReady = null;
+function loadPdf() {
+  return pdfReady || (pdfReady = (async () => {
+    const base = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
+    await new Promise((ok, no) => { const s = document.createElement("script"); s.src = base + "pdf.min.js"; s.onload = ok; s.onerror = () => no(new Error("pdf")); document.head.append(s); });
+    const w = await (await fetch(base + "pdf.worker.min.js")).text();
+    pdfjsLib.GlobalWorkerOptions.workerSrc = URL.createObjectURL(new Blob([w], { type: "text/javascript" }));
+  })().catch(e => { pdfReady = null; throw e; }));
+}
+async function pdfText(buf) {
+  await loadPdf(); const doc = await pdfjsLib.getDocument({ data: buf }).promise, out = [];
+  for (let i = 1; i <= doc.numPages; i++) {
+    const c = await (await doc.getPage(i)).getTextContent(); let line = "", y = null;
+    c.items.forEach(it => { if (y !== null && Math.abs(it.transform[5] - y) > 3) { out.push(line); line = ""; } line += it.str; y = it.transform[5]; });
+    out.push(line, "");
+  }
+  return out.join("\n");
+}
+async function readFile(f) {
+  const n = f.name.toLowerCase();
+  if (/\.(txt|md)$/.test(n)) return f.text();
+  const buf = await f.arrayBuffer();
+  if (n.endsWith(".docx")) { const x = await zipRead(await zipEntries(buf), "word/document.xml"); if (!x) throw new Error("empty"); return docxText(x); }
+  if (n.endsWith(".epub")) return epubText(await zipEntries(buf));
+  if (n.endsWith(".pdf")) return pdfText(buf);
+  throw new Error("fmt");
+}
+/*ENDFILES*/
+/*TEXTUTIL*/
+const clean = t => t.replace(/\r/g, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+function split(text) {
+  const H = /^\s*(باب|فصل|المبحث|المطلب|الباب|الفصل|كتاب|مقدمة|الدرس)(\s|:|$)/, out = []; let cur = [], len = 0, title = "", tH = false;
+  text.split("\n").forEach(l => {
+    const h = H.test(l) && l.trim().length < 80;
+    if (cur.length && ((h && len >= 4000) || len >= 12000)) { out.push({ title, head: tH, text: cur.join("\n") }); cur = []; len = 0; title = ""; tH = false; }
+    if (l.trim() && (!title || (h && !tH))) { title = l.trim().slice(0, 50); tH = h; }
+    cur.push(l); len += l.length + 1;
+  });
+  if (cur.length) out.push({ title, head: tH, text: cur.join("\n") }); return out;
+}
+function extract(s) {
+  const P = s.split(/\n+/).map(x => x.trim()).filter(Boolean), V = new Set(), Q = new Set(), H = new Set();
+  P.forEach(p => {
+    (p.match(/﴿[^﴾]+﴾(?:\s*[\[(][^\])]{2,40}[\])])?/g) || []).forEach(m => V.add(m));
+    (p.match(/«[^»]{15,500}»/g) || []).forEach(m => Q.add(m));
+    if (/(قال|عن)\s+(النبي|رسول الله)|صلى الله عليه وسلم|ﷺ|رواه|أخرجه|متفق عليه/.test(p)) H.add(p.slice(0, 400));
+  });
+  const sec = (ti, a) => a.size ? "## " + ti + " (" + a.size + ")\n" + [...a].map(x => "- " + x).join("\n") + "\n" : "";
+  const r = sec("الآيات بين ﴿ ﴾", V) + sec("النقولات بين « »", Q) + sec("فقرات فيها نسبة إلى النبي ﷺ أو عزو حديثي", H);
+  return r ? r + "\nهذه قائمة آلية بحسب علامات التنصيص والألفاظ الدالة، فراجعها ولا تعدّها حصراً." : "لم أعثر على آيات بين ﴿ ﴾ ولا نقولات بين « ». قد يكون النص بلا علامات تنصيص.";
+}
+const STOP = new Set("من في على الى عن ان ان ما لا هذا هذه ذلك التي الذي كان او ثم قد لم لن بل كل بعد قبل عند حتى مع هو هي هم اذا اذ فيه فيها منه منها عليه عليها به بها له لها".split(" "));
+const nrm = s => s.replace(/[\u064B-\u0652\u0640]/g, "").replace(/[إأآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
+const toks = s => nrm(s).split(/[^\u0621-\u064Aa-zA-Z0-9]+/).filter(w => w.length > 2 && !STOP.has(w)).map(w => w.replace(/^(وال|فال|بال|كال|لل|ال|و|ف|ب|ل)(?=.{3,})/, ""));
+function coverage(src, out) {
+  const O = new Set(toks(out)), F = {}; toks(src).forEach(w => F[w] = (F[w] || 0) + 1);
+  const lines = src.split("\n").map(l => l.trim()).filter(l => l.length > 25), skip = /^(أولاً|ثانياً|ثالثاً|رابعاً|خامساً|سادساً|سابعاً|ثامناً|تاسعاً|عاشراً)|:$/;
+  const miss = [];
+  lines.forEach((l, i) => {
+    if (skip.test(l)) return;
+    const t = [...new Set(toks(l))], rare = t.filter(w => w.length >= 4 && F[w] <= 2), no = rare.filter(w => !O.has(w)).length;
+    if (rare.length >= 2 && no / rare.length >= 0.5) miss.push({ l, no, i, r: no / rare.length });
+  });
+  miss.sort((a, b) => b.r - a.r || b.no - a.no || a.i - b.i);
+  return { total: lines.length, miss: miss.map(x => x.l) };
+}
+/*ENDTEXTUTIL*/
+let parts = [], bookName = "";
+function cnt() { const n = $("txt").value.length; $("cnt").textContent = n ? "عدد الأحرف: " + n + (n > 60000 ? " — النص طويل جداً، اختر جزءاً أصغر." : "") : ""; }
+$("txt").oninput = cnt;
+function fillBk(name, n) {
+  ["bka", "bkb"].forEach(id => { const s = $(id); s.textContent = ""; parts.forEach((x, i) => { const o = document.createElement("option"); o.value = i; o.textContent = (i + 1) + ". " + x.title; s.append(o); }); });
+  $("bkb").value = Math.min(1, parts.length - 1); $("bkm").textContent = ""; bookName = name.replace(/\.[^.]+$/, ""); if (!$("sbook").value) $("sbook").value = bookName; saveSrc();
+  $("bkinfo").textContent = "الملف: " + name + " — " + n + " حرفاً مقسّمة إلى " + parts.length + " مقطعاً. اختر المقاطع التي تريد العمل عليها.";
+  $("bk").hidden = false; $("txt").value = ""; cnt();
+}
+$("bku").onclick = () => {
+  let a = +$("bka").value, b = +$("bkb").value; if (a > b) [a, b] = [b, a];
+  const t = parts.slice(a, b + 1).map(x => x.text).join("\n\n");
+  if (t.length > 60000) { $("bkm").textContent = "المحدد طويل جداً (" + t.length + " حرفاً). اختر مقاطع أقل."; return; }
+  $("bkm").textContent = ""; $("txt").value = t; cnt(); { const pl = i => parts[i].head ? "«" + parts[i].title + "»" : "المقطع " + (i + 1); $("spos").value = (a === b ? pl(a) : "من " + pl(a) + " إلى " + pl(b)) + (parts[a].head && parts[b].head ? "" : " (تقسيم آلي إلى " + parts.length + " مقطعاً، فعدّل الموضع بحسب كتابك)"); } saveSrc(); $("txt").scrollIntoView({ behavior: "smooth" });
+};
+$("bkf").onclick = () => {
+  const q = $("bkq").value.trim(); if (!q) return;
+  const i = parts.findIndex(x => x.text.includes(q));
+  if (i < 0) { $("bkm").textContent = "لم أجد هذه الكلمة في الكتاب."; return; }
+  $("bka").value = $("bkb").value = i; $("bkm").textContent = "وُجدت في المقطع " + (i + 1) + ". اضغط «استعمل المقاطع المحددة».";
+};
+$("fbtn").onclick = () => $("file").click();
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("msg").className = "msg"; $("msg").textContent = "جارٍ قراءة الملف…";
+  try {
+    const t = clean(await readFile(f)); if (t.length < 20) throw new Error("empty");
+    if (t.length <= 12000) { $("bk").hidden = true; $("txt").value = t; cnt(); if (!$("sbook").value) { $("sbook").value = f.name.replace(/\.[^.]+$/, ""); saveSrc(); } } else { parts = split(t); fillBk(f.name, t.length); }
+    $("msg").textContent = "";
+  } catch (er) {
+    $("msg").textContent = er.message === "fmt" ? "الصيغة غير مدعومة. استعمل PDF أو DOCX أو EPUB أو TXT." : er.message === "empty" ? "لم أجد نصاً في الملف. إن كان PDF ممسوحاً (صوراً) فلا يمكن قراءته هنا." : "تعذّرت قراءة الملف. جرّب صيغة أخرى أو انسخ النص والصقه.";
+  }
+  e.target.value = "";
+};
+const HK = "wk_hist";
+function hist() { try { return JSON.parse(store.get(HK) || "[]"); } catch { return []; } }
+function drawH() {
+  const box = $("hl"); box.textContent = ""; const h = hist();
+  if (!h.length) { box.textContent = "لا توجد دروس محفوظة بعد."; return; }
+  h.forEach(x => {
+    const row = document.createElement("div"), o = document.createElement("button"), d = document.createElement("button"); row.className = "row"; o.className = d.className = "sec";
+    o.textContent = x.title; d.textContent = "حذف";
+    o.onclick = () => { if (!TOOLS[x.tool]) return; setTab(x.tool); last = x.text; $("out").style.display = "block"; render(last); after(); $("out").scrollIntoView({ behavior: "smooth" }); };
+    d.onclick = () => { store.set(HK, JSON.stringify(hist().filter(y => y.id !== x.id))); drawH(); };
+    row.append(o, d); box.append(row);
+  });
+}
+$("sv").onclick = () => {
+  const h = hist(), first = (last.match(/^#+\s*(.+)$/m) || [])[1] || $("txt").value.trim().slice(0, 40);
+  h.unshift({ id: Date.now(), tool: cur, title: TOOLS[cur].name + " — " + first.slice(0, 50), text: last });
+  const ok = store.set(HK, JSON.stringify(h.slice(0, 30)));
+  $("msg").className = ok ? "msg ok" : "msg"; $("msg").textContent = ok ? "حُفظ في «دروسي»." : "تعذّر الحفظ: الذاكرة ممتلئة أو معطّلة."; drawH();
+};
+/*DOCX*/
+const crcT = (() => { const t = []; for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+const crc = u => { let c = 0xFFFFFFFF; for (let i = 0; i < u.length; i++) c = crcT[(c ^ u[i]) & 255] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; };
+function zipStore(files) {
+  const enc = new TextEncoder(), parts = [], cd = []; let off = 0;
+  files.forEach(([n, str]) => {
+    const nb = enc.encode(n), d = enc.encode(str), c = crc(d), h = new DataView(new ArrayBuffer(30)), g = new DataView(new ArrayBuffer(46));
+    h.setUint32(0, 0x04034b50, true); h.setUint16(4, 20, true); h.setUint16(6, 0x0800, true); h.setUint16(12, 0x21, true); h.setUint32(14, c, true); h.setUint32(18, d.length, true); h.setUint32(22, d.length, true); h.setUint16(26, nb.length, true);
+    g.setUint32(0, 0x02014b50, true); g.setUint16(4, 20, true); g.setUint16(6, 20, true); g.setUint16(8, 0x0800, true); g.setUint16(14, 0x21, true); g.setUint32(16, c, true); g.setUint32(20, d.length, true); g.setUint32(24, d.length, true); g.setUint16(28, nb.length, true); g.setUint32(42, off, true);
+    parts.push(new Uint8Array(h.buffer), nb, d); cd.push(new Uint8Array(g.buffer), nb); off += 30 + nb.length + d.length;
+  });
+  const e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, cd.reduce((a, b) => a + b.length, 0), true); e.setUint32(16, off, true);
+  return new Blob([...parts, ...cd, new Uint8Array(e.buffer)], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+}
+const X = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+const HEAD = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>', MARK = /تحقق|للمراجعة|استنباط|غير مذكور|زيادة/;
+const RELNS = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
+function wruns(s) {
+  return s.split(/(\*\*[^*]+\*\*|\[[^\]]{2,70}\])/).filter(Boolean).map(p => {
+    const b = /^\*\*[^*]+\*\*$/.test(p), hl = !b && /^\[[^\]]+\]$/.test(p) && MARK.test(p), tx = b ? p.slice(2, -2) : p;
+    return '<w:r><w:rPr>' + (b ? '<w:b/><w:bCs/>' : '') + (hl ? '<w:highlight w:val="yellow"/>' : '') + '<w:rtl/></w:rPr><w:t xml:space="preserve">' + X(tx) + '</w:t></w:r>';
+  }).join("");
+}
+const wp = (s, st, ex) => '<w:p><w:pPr>' + (st ? '<w:pStyle w:val="' + st + '"/>' : '') + (ex || "") + '</w:pPr>' + wruns(s) + '</w:p>';
+function normMd(t) {
+  return t.split("\n").map(l => {
+    const x = l.trim();
+    if (x.includes("|") && /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/.test(x)) return null;
+    if (/^\|.*\|$/.test(x)) return "- " + x.slice(1, -1).split("|").map(c => c.trim()).filter(Boolean).join(" ← ");
+    return l;
+  }).filter(l => l !== null).join("\n");
+}
+function mdParas(text) {
+  return normMd(text).split("\n").filter(l => l.trim() && !/^\s*[-*_]{3,}\s*$/.test(l)).map(l => {
+    const x = l.trim(), d = l.match(/^\s*/)[0].length >= 2; let m;
+    if ((m = x.match(/^(#{1,4})\s*(.+)$/))) return wp(m[2], m[1].length >= 3 ? "Heading3" : "Heading2");
+    if ((m = x.match(/^[-*•]\s+(.+)$/))) return d ? wp("◦ " + m[1], "", '<w:ind w:start="454"/>') : wp("• " + m[1]);
+    return wp(x);
+  }).join("");
+}
+const sty = (id, nm, ppr, rpr) => '<w:style w:type="paragraph" w:styleId="' + id + '"><w:name w:val="' + nm + '"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr>' + ppr + '</w:pPr><w:rPr>' + rpr + '</w:rPr></w:style>';
+function buildDocx(items, src) {
+  const body = [wp("ملف الدرس", "Title")];
+  if (src.book) body.push(wp("**المصدر:** " + src.book)); if (src.pos) body.push(wp("**الموضع:** " + src.pos));
+  items.forEach((it, i) => { body.push(wp(it.name, "Heading1", i ? "<w:pageBreakBefore/>" : "")); body.push(mdParas(it.text)); });
+  const doc = HEAD + '<w:document ' + W + '><w:body>' + body.join("") + '<w:sectPr><w:footerReference w:type="default" r:id="rId2"/><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/><w:bidi/></w:sectPr></w:body></w:document>';
+  const styles = HEAD + '<w:styles ' + W + '><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Traditional Arabic" w:hAnsi="Traditional Arabic" w:cs="Traditional Arabic"/><w:sz w:val="30"/><w:szCs w:val="30"/><w:rtl/><w:lang w:val="ar-SA" w:bidi="ar-SA"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:bidi/><w:spacing w:after="120" w:line="360" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults><w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'
+    + sty("Title", "Title", '<w:spacing w:after="240"/><w:jc w:val="center"/>', '<w:b/><w:bCs/><w:color w:val="17625E"/><w:sz w:val="56"/><w:szCs w:val="56"/>')
+    + sty("Heading1", "heading 1", '<w:keepNext/><w:spacing w:before="240" w:after="160"/><w:outlineLvl w:val="0"/>', '<w:b/><w:bCs/><w:color w:val="17625E"/><w:sz w:val="40"/><w:szCs w:val="40"/>')
+    + sty("Heading2", "heading 2", '<w:keepNext/><w:spacing w:before="200" w:after="80"/><w:outlineLvl w:val="1"/>', '<w:b/><w:bCs/><w:color w:val="14202B"/><w:sz w:val="34"/><w:szCs w:val="34"/>')
+    + sty("Heading3", "heading 3", '<w:keepNext/><w:spacing w:before="160" w:after="60"/><w:outlineLvl w:val="2"/>', '<w:b/><w:bCs/><w:color w:val="3B4A52"/><w:sz w:val="30"/><w:szCs w:val="30"/>') + '</w:styles>';
+  const ftr = HEAD + '<w:ftr ' + W + '><w:p><w:pPr><w:jc w:val="center"/></w:pPr><w:r><w:fldChar w:fldCharType="begin"/></w:r><w:r><w:instrText xml:space="preserve"> PAGE </w:instrText></w:r><w:r><w:fldChar w:fldCharType="separate"/></w:r><w:r><w:t>1</w:t></w:r><w:r><w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>';
+  const R = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"', WM = "application/vnd.openxmlformats-officedocument.wordprocessingml.";
+  return zipStore([
+    ["[Content_Types].xml", HEAD + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="' + WM + 'document.main+xml"/><Override PartName="/word/styles.xml" ContentType="' + WM + 'styles+xml"/><Override PartName="/word/footer1.xml" ContentType="' + WM + 'footer+xml"/></Types>'],
+    ["_rels/.rels", HEAD + '<Relationships ' + R + '><Relationship Id="rId1" Type="' + RELNS + 'officeDocument" Target="word/document.xml"/></Relationships>'],
+    ["word/document.xml", doc], ["word/styles.xml", styles], ["word/footer1.xml", ftr],
+    ["word/_rels/document.xml.rels", HEAD + '<Relationships ' + R + '><Relationship Id="rId1" Type="' + RELNS + 'styles" Target="styles.xml"/><Relationship Id="rId2" Type="' + RELNS + 'footer" Target="footer1.xml"/></Relationships>']
+  ]);
+}
+/*ENDDOCX*/
+function dlBlob(blob, name) { const a = document.createElement("a"), u = URL.createObjectURL(blob); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 1500); }
+const srcv = () => ({ book: $("sbook").value.trim(), pos: $("spos").value.trim() });
+function saveSrc() { store.set("wk_src", JSON.stringify(srcv())); }
+$("sbook").oninput = $("spos").oninput = saveSrc;
+try { const o = JSON.parse(store.get("wk_src") || "{}"); $("sbook").value = o.book || ""; $("spos").value = o.pos || ""; } catch {}
+function printMd(items) {
+  const pp = $("pp"), sv = srcv(); pp.textContent = "";
+  const h = document.createElement("h1"); h.textContent = "ملف الدرس"; pp.append(h);
+  [["المصدر", sv.book], ["الموضع", sv.pos]].forEach(([k, v]) => { if (v) { const p = document.createElement("p"), b = document.createElement("strong"); b.textContent = k + ": "; p.append(b, v); pp.append(p); } });
+  items.forEach((it, i) => { const t = document.createElement("h2"); t.textContent = it.name; if (!i) t.className = "f"; pp.append(t); const d = document.createElement("div"); render(it.text, d); pp.append(d); });
+  window.print();
+}
+$("dl").onclick = () => dlBlob(buildDocx([{ name: TOOLS[cur].name, text: last }], srcv()), "lesson-" + cur + ".docx");
+$("pr").onclick = () => printMd([{ name: TOOLS[cur].name, text: last }]);
+$("cv").onclick = () => {
+  const r = coverage($("txt").value, last), n = r.miss.length, box = $("cvr");
+  const md = "## فحص التغطية (آلي وتقريبي)\n" + (n ? "من " + r.total + " سطراً في النص، لم أجد أثراً واضحاً في النتيجة لـ " + n + " منها، وأعرض الأرجح أولاً. قد يكون بعضها صيغ بألفاظ أخرى، فراجعها بنفسك:\n" + r.miss.slice(0, 15).map(l => "- " + l.slice(0, 220)).join("\n") + (n > 15 ? "\n- … و" + (n - 15) + " أخرى أقل احتمالاً." : "") : "ظهر أثر لكل أسطر النص تقريباً. وهذا فحص لفظي لا يغني عن مراجعتك.");
+  render(md, box); box.hidden = false; box.scrollIntoView({ behavior: "smooth" });
+};
+const PK = "wk_pack";
+function pack() { try { return JSON.parse(store.get(PK) || "[]"); } catch { return []; } }
+function drawPack() {
+  const box = $("pkl"), p = pack(); box.textContent = ""; $("pks").textContent = "ملف الدرس (" + p.length + ")"; $("pkb").hidden = !p.length;
+  if (!p.length) { box.textContent = "أضف نتائج الأدوات هنا بزر «أضف إلى ملف الدرس» ثم صدّر الكل في ملف Word واحد: الدرس ثم الفوائد ثم المواعظ ثم الرسائل."; return; }
+  p.forEach(x => {
+    const row = document.createElement("div"), l = document.createElement("span"), d = document.createElement("button"); row.className = "row"; d.className = "sec"; d.textContent = "حذف";
+    l.textContent = x.name + " — " + x.text.replace(/[#*\n]+/g, " ").trim().slice(0, 50) + "…"; l.style.flex = "1";
+    d.onclick = () => { store.set(PK, JSON.stringify(pack().filter(y => y.tool !== x.tool))); drawPack(); }; row.append(l, d); box.append(row);
+  });
+}
+$("pk").onclick = () => {
+  const p = pack(), i = p.findIndex(x => x.tool === cur), it = { tool: cur, name: TOOLS[cur].name, text: last }; i >= 0 ? p[i] = it : p.push(it);
+  const ok = store.set(PK, JSON.stringify(p)); $("msg").className = ok ? "msg ok" : "msg"; $("msg").textContent = ok ? "أُضيف إلى ملف الدرس (" + p.length + ")." : "تعذّر الحفظ: الذاكرة ممتلئة أو معطّلة."; drawPack();
+};
+$("pkw").onclick = () => dlBlob(buildDocx(pack(), srcv()), "lesson-pack.docx");
+$("pkp").onclick = () => printMd(pack());
+$("pkc").onclick = () => copy(pack().map(x => "## " + x.name + "\n" + x.text).join("\n\n"), "تم نسخ ملف الدرس كله.");
+$("pkx").onclick = () => { if (confirm("مسح كل ما في ملف الدرس؟")) { store.del(PK); drawPack(); } };
+/*MODELLIST*/
+function rank(id) {
+  const m = id.match(/gemini-(\d+(?:\.\d+)?)-(pro|flash-lite|flash)/), a = id.match(/gemini-(pro|flash-lite|flash)-latest/), T = { pro: 3, flash: 2, "flash-lite": 1 };
+  return m ? T[m[2]] * 1000 + parseFloat(m[1]) * 10 : a ? T[a[1]] * 1000 + 99 : 0;
+}
+async function listModels() {
+  const base = "https://generativelanguage.googleapis.com/v1beta/models?pageSize=200"; let url = base, all = [];
+  for (let i = 0; i < 5 && url; i++) {
+    const r = await fetch(url, { headers: { "x-goog-api-key": store.get(KEY) || "" } }), d = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error((d.error && d.error.message) || ""); e.status = r.status; throw e; }
+    all = all.concat(d.models || []); url = d.nextPageToken ? base + "&pageToken=" + encodeURIComponent(d.nextPageToken) : null;
+  }
+  return all.filter(m => /^models\/gemini-/.test(m.name) && (m.supportedGenerationMethods || []).includes("generateContent") && !/tts|image|embed|live|audio|robot|computer|aqa|imagen|veo|nano/.test(m.name))
+    .map(m => ({ id: m.name.replace("models/", ""), name: m.displayName || m.name.replace("models/", "") })).sort((a, b) => rank(b.id) - rank(a.id) || a.id.localeCompare(b.id));
+}
+/*ENDMODELLIST*/
+function fillModels(l, sel) {
+  const s = $("msel"); s.textContent = ""; const o0 = document.createElement("option"); o0.value = ""; o0.textContent = "تلقائي: الأقوى المتاح ثم الأخف"; s.append(o0);
+  (l || []).forEach(m => { const o = document.createElement("option"); o.value = m.id; o.textContent = m.name + " — " + (/flash-lite/.test(m.id) ? "الأخف" : /pro/.test(m.id) ? "الأقوى" : "متوسط") + " (" + m.id + ")"; s.append(o); });
+  if (sel && ![...s.options].some(o => o.value === sel)) { const o = document.createElement("option"); o.value = sel; o.textContent = sel; s.append(o); }
+  s.value = sel || "";
+}
+$("msel").onchange = () => { const v = $("msel").value; v ? store.set(MODEL, v) : store.del(MODEL); ks(v ? "اخترتَ النموذج: " + v + ". وإن فشل جُرّبت النماذج الأخرى تلقائياً." : "عاد الاختيار التلقائي.", true); };
+$("mload").onclick = async () => {
+  if (!store.get(KEY)) { ks("أضف مفتاحك أولاً."); return; } ks("جارٍ جلب قائمة النماذج…", true);
+  try { const l = await listModels(); if (!l.length) throw new Error(""); store.set(ML, JSON.stringify(l)); fillModels(l, store.get(MODEL)); ks("وجدتُ " + l.length + " نموذجاً، الأقوى في الأعلى. قد لا تتوفر بعض النماذج القوية في الخطة المجانية، فجرّب «اختبر النموذج المختار».", true); }
+  catch (e) { ks(errText(e)); }
+};
+$("mtest").onclick = async () => {
+  if (!store.get(KEY)) { ks("أضف مفتاحك أولاً."); return; } const m = $("msel").value || MODELS[0]; ks("جارٍ اختبار " + m + "…", true);
+  try { await one(m, "أجب بكلمة واحدة: تم", new AbortController().signal); ks("النموذج " + m + " يعمل مع مفتاحك.", true); } catch (e) { ks(errText(e) + " (النموذج: " + m + ")"); }
+};
+drawPack();
+setTab("lesson"); drawH();
+</script>
+</body>
+</html>
